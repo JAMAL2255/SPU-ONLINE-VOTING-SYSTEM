@@ -1,0 +1,12 @@
+:root {
+    --spu-green: #006837;
+    --spu-gold: #FFD700;
+}
+
+body { font-family: 'Arial', sans-serif; background: #f4f7f6; padding: 20px; }
+.container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+h1 { color: var(--spu-green); text-align: center; }
+.card { border-left: 5px solid var(--spu-gold); background: #f9f9f9; padding: 20px; margin-bottom: 20px; border-radius: 8px; }
+.candidate-row { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #eee; }
+button { background: var(--spu-green); color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; transition: 0.3s; }
+button:hover { background: #004d29; }

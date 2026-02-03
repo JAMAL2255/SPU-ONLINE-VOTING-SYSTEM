@@ -1,0 +1,13 @@
+{
+  "positions": [
+    {
+      "id": 0,
+      "name": "President",
+      "candidates": [
+        { "id": 0, "name": "Paul Newman", "votes": 0 },
+        { "id": 1, "name": "Therese Martin", "votes": 0 },
+        { "id": 2, "name": "Luke Evangelista", "votes": 0 }
+      ]
+    }
+  ]
+}

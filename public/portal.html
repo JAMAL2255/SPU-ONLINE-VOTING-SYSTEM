@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>SPU Voter Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-3xl mx-auto bg-white p-8 rounded-xl shadow-lg">
+        <h2 class="text-3xl font-bold text-[#4A2C8A] mb-6">SPU Election 2024</h2>
+        
+        <div class="space-y-6">
+            <div>
+                <label class="block font-bold mb-2">Student ID</label>
+                <input type="text" id="voterId" class="w-full border p-3 rounded" placeholder="e.g. SPU/2024/001">
+            </div>
+
+            <!-- Position 1 -->
+            <div class="border-t pt-4">
+                <h3 class="font-bold text-xl mb-3">President</h3>
+                <div class="grid grid-cols-3 gap-4">
+                    <button onclick="select('Pres', 'John Kamau')" class="cand-btn border p-4 rounded hover:bg-purple-50">John Kamau</button>
+                    <button onclick="select('Pres', 'Mary Wanjiku')" class="cand-btn border p-4 rounded hover:bg-purple-50">Mary Wanjiku</button>
+                    <button onclick="select('Pres', 'David Otieno')" class="cand-btn border p-4 rounded hover:bg-purple-50">David Otieno</button>
+                </div>
+            </div>
+
+            <!-- Position 2 -->
+            <div class="border-t pt-4">
+                <h3 class="font-bold text-xl mb-3">Vice President</h3>
+                <div class="grid grid-cols-3 gap-4">
+                    <button onclick="select('VP', 'Sarah Alice')" class="cand-btn border p-4 rounded hover:bg-purple-50">Sarah Alice</button>
+                    <button onclick="select('VP', 'Peter Mutua')" class="cand-btn border p-4 rounded hover:bg-purple-50">Peter Mutua</button>
+                    <button onclick="select('VP', 'Esther Musyoka')" class="cand-btn border p-4 rounded hover:bg-purple-50">Esther Musyoka</button>
+                </div>
+            </div>
+
+            <button onclick="castVote()" class="w-full bg-[#4A2C8A] text-white py-4 rounded-xl font-bold text-xl mt-8">Submit Final Ballot</button>
+        </div>
+    </div>
+
+    <script>
+        let selectedVotes = {};
+        function select(pos, cand) {
+            selectedVotes[pos] = cand;
+            alert(pos + " selection: " + cand);
+        }
+
+        async function castVote() {
+            const voterId = document.getElementById('voterId').value;
+            if(!voterId || Object.keys(selectedVotes).length < 2) return alert("Complete ballot first!");
+
+            const response = await fetch('http://localhost:3000/vote', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ voterId, votes: selectedVotes })
+            });
+            const data = await response.json();
+            alert(data.message);
+        }
+    </script>
+</body>
+</html>
